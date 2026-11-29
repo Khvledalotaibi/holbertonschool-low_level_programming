@@ -1,17 +1,17 @@
 
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -pedantic -std=gnu89
-TARGETS = lifetime_alias recursion
+CFLAGS = -Wall -Wextra -pedantic -std=gnu89 -O0
+PROGRAMS = valgrind_cases crash_demo
 
 .PHONY: all clean
 
-all: $(TARGETS)
+all: $(PROGRAMS)
 
-lifetime_alias: lifetime_alias.c
+valgrind_cases: valgrind_cases.c
 	$(CC) $(CFLAGS) $< -o $@
 
-recursion: recursion.c
+crash_demo: crash_demo.c
 	$(CC) $(CFLAGS) $< -o $@
 
 clean:
-	rm -f $(TARGETS)
+	rm -f $(PROGRAMS)
